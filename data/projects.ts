@@ -5,12 +5,49 @@ export type Project = {
   longDescription?: string;
   techStack: string[];
   language: string;
-  githubUrl: string;
+  githubUrl?: string;
+  liveUrl?: string;
   featured: boolean;
   featuredOrder?: number;
 };
 
 export const projects: Project[] = [
+  {
+    slug: "prazen",
+    name: "Prazen",
+    description: "Aplikasi absensi berbasis geolokasi & foto, lengkap dengan dashboard.",
+    longDescription:
+      "Sistem absensi digital yang memvalidasi kehadiran lewat geolokasi dan foto real-time, dilengkapi dashboard admin untuk monitoring & rekap kehadiran karyawan/anggota.",
+    techStack: ["Laravel", "PHP", "MySQL"],
+    language: "PHP",
+    liveUrl: "https://prazen.timeapik.web.id/",
+    featured: true,
+    featuredOrder: 1,
+  },
+  {
+    slug: "praktika",
+    name: "Praktika",
+    description: "Sistem monitoring PKL (Praktik Kerja Lapangan) berbasis web.",
+    longDescription:
+      "Platform monitoring PKL yang menghubungkan siswa, pembimbing, dan sekolah untuk memantau progres, laporan kegiatan, dan penilaian praktik kerja lapangan secara digital.",
+    techStack: ["Laravel", "PHP", "MySQL"],
+    language: "PHP",
+    liveUrl: "https://praktika.timeapik.web.id/",
+    featured: true,
+    featuredOrder: 2,
+  },
+  {
+    slug: "picapik",
+    name: "Picapik",
+    description: "Studio generate image AI untuk kebutuhan konten UMKM.",
+    longDescription:
+      "Studio berbasis AI yang membantu UMKM membuat konten visual produk secara instan lewat image generation, mempercepat kebutuhan promosi tanpa perlu fotografer/desainer.",
+    techStack: ["Next.js", "TypeScript", "AI API"],
+    language: "TypeScript",
+    liveUrl: "https://picapik.timeapik.web.id/",
+    featured: true,
+    featuredOrder: 3,
+  },
   {
     slug: "e-taqrir",
     name: "e-taqrir",
@@ -20,8 +57,7 @@ export const projects: Project[] = [
     techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
     language: "TypeScript",
     githubUrl: "https://github.com/almunawar12/e-taqrir",
-    featured: true,
-    featuredOrder: 1,
+    featured: false,
   },
   {
     slug: "madrasah-cbt",
@@ -32,8 +68,7 @@ export const projects: Project[] = [
     techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
     language: "TypeScript",
     githubUrl: "https://github.com/almunawar12/madrasah-cbt",
-    featured: true,
-    featuredOrder: 2,
+    featured: false,
   },
   {
     slug: "inventory-mbg",
@@ -44,8 +79,7 @@ export const projects: Project[] = [
     techStack: ["Laravel", "PHP", "MySQL"],
     language: "PHP",
     githubUrl: "https://github.com/almunawar12/inventory-mbg",
-    featured: true,
-    featuredOrder: 3,
+    featured: false,
   },
   {
     slug: "InfoLulus",
