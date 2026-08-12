@@ -9,20 +9,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#0a0a0a",
-        surface: "#0f172a",
-        border: "#1e293b",
-        accent: {
-          DEFAULT: "#6366f1",
-          violet: "#8b5cf6",
-          cyan: "#06b6d4",
-        },
+        ink: "#0a0a08",
+        panel: "#121210",
+        line: "#2b2b26",
+        muted: "#8f8f86",
+        paper: "#f3f3ee",
+        lime: "#d7ff3f",
       },
       fontFamily: {
         mono: ["JetBrains Mono", "Fira Code", "monospace"],
-      },
-      animation: {
-        "pulse-slow": "pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
     },
   },

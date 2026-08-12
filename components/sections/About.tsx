@@ -60,69 +60,67 @@ export default function About() {
     <section id="about" className="py-24 px-6">
       <div className="max-w-6xl mx-auto">
         <AnimateIn animation="fade-up" className="mb-12">
-          <p className="text-indigo-400 font-mono text-xs mb-2">// 01. about</p>
-          <h2 className="text-3xl font-bold">Tentang Saya</h2>
+          <p className="text-lime font-mono text-xs mb-2">~/about.md</p>
+          <h2 className="text-3xl font-bold font-mono">Tentang Saya</h2>
         </AnimateIn>
 
         <div className="grid md:grid-cols-2 gap-12 items-start">
           {/* Bio */}
           <AnimateIn animation="slide-right">
-            <p className="text-slate-400 leading-relaxed mb-4">
+            <p className="text-slate-300 leading-relaxed mb-4 font-sans">
               Mahasiswa Institut Teknologi Garut yang{" "}
-              <span className="text-white font-medium">passionate</span> di
+              <span className="text-paper font-medium">passionate</span> di
               bidang web development. Perjalanan belajar dari PHP native hingga
               full stack TypeScript tercermin di 64+ project di GitHub.
             </p>
-            <p className="text-slate-400 leading-relaxed mb-4">
+            <p className="text-slate-300 leading-relaxed mb-4 font-sans">
               Fokus di ekosistem{" "}
-              <span className="text-indigo-400 font-mono">Next.js</span> dan{" "}
-              <span className="text-red-400 font-mono">Laravel</span>. Suka
+              <span className="text-lime font-mono text-sm">Next.js</span> dan{" "}
+              <span className="text-lime font-mono text-sm">Laravel</span>. Suka
               membangun solusi nyata — dari sistem CBT madrasah, inventaris, hingga
               marketplace jasa penjahit.
             </p>
-            <p className="text-slate-400 leading-relaxed">
-              Saat ini terbuka untuk{" "}
-              <span className="text-green-400">internship</span>,{" "}
-              <span className="text-green-400">freelance</span>, dan kolaborasi
+            <p className="text-slate-300 leading-relaxed font-sans">
+              Saat ini terbuka untuk internship, freelance, dan kolaborasi
               project menarik.
             </p>
 
             {/* Stats with count-up */}
-            <div className="flex gap-10 mt-8">
+            <div className="flex gap-10 mt-8 font-mono">
               {stats.map((s) => (
                 <div key={s.label} className="group">
-                  <div className="text-2xl font-bold text-white group-hover:text-indigo-400 transition-colors">
+                  <div className="text-2xl font-bold text-paper group-hover:text-lime transition-colors">
                     <CountUp target={s.value} suffix={s.suffix} />
                   </div>
-                  <div className="text-xs text-slate-500 mt-1">{s.label}</div>
+                  <div className="text-xs text-muted mt-1">{s.label}</div>
                 </div>
               ))}
               <div className="group">
-                <div className="text-2xl font-bold text-white group-hover:text-indigo-400 transition-colors">
+                <div className="text-2xl font-bold text-paper group-hover:text-lime transition-colors">
                   ITG
                 </div>
-                <div className="text-xs text-slate-500 mt-1">Institut Teknologi Garut</div>
+                <div className="text-xs text-muted mt-1">Institut Teknologi Garut</div>
               </div>
             </div>
           </AnimateIn>
 
           {/* Tech stack with stagger */}
           <AnimateIn animation="slide-left">
-            <p className="text-slate-500 font-mono text-xs mb-4">
-              // tech stack
+            <p className="text-muted font-mono text-xs mb-4">
+              ~/stack.json
             </p>
             <div className="grid grid-cols-2 gap-2">
               {techStack.map((tech, i) => (
                 <div
                   key={tech.name}
-                  className="bg-[#0f172a] border border-[#1e293b] px-4 py-3 rounded-lg flex items-center gap-3 hover:border-indigo-500/40 hover:bg-[#0f172a]/80 hover:-translate-y-0.5 transition-all duration-200 group cursor-default"
+                  className="bg-panel border border-line px-4 py-3 flex items-center gap-3 hover:border-lime transition-all duration-200 group cursor-default"
                   style={{ transitionDelay: `${i * 40}ms` }}
                 >
                   <span
-                    className="w-2 h-2 rounded-full flex-shrink-0 transition-transform group-hover:scale-125"
-                    style={{ background: tech.color, boxShadow: `0 0 6px ${tech.color}80` }}
+                    className="w-2 h-2 flex-shrink-0 transition-transform group-hover:scale-125"
+                    style={{ background: tech.color }}
                   />
-                  <span className="text-slate-300 text-sm group-hover:text-white transition-colors">
+                  <span className="text-slate-300 text-sm font-mono group-hover:text-paper transition-colors">
                     {tech.name}
                   </span>
                 </div>

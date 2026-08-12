@@ -21,72 +21,66 @@ const socials = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="py-24 px-6 bg-[#050509]">
+    <section id="contact" className="py-24 px-6">
       <div className="max-w-6xl mx-auto">
-        <div className="relative bg-[#0f172a] border border-[#1e293b] rounded-2xl p-10 md:p-16 text-center overflow-hidden">
-          {/* Glow */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-64 bg-indigo-600/10 rounded-full blur-[80px] pointer-events-none" />
+        <div className="bg-panel border border-line p-10 md:p-16 text-center">
+          <p className="text-lime font-mono text-xs mb-4">~/contact.sh</p>
+          <h2 className="text-3xl md:text-4xl font-extrabold font-mono mb-4">
+            Let&apos;s Build Something
+          </h2>
+          <p className="text-slate-300 text-sm md:text-base max-w-md mx-auto mb-10 font-sans">
+            Punya project, ide, atau ingin kolaborasi? Jangan ragu untuk reach
+            out — selalu senang diskusi hal baru.
+          </p>
 
-          <div className="relative">
-            <p className="text-indigo-400 font-mono text-xs mb-4">
-              // 04. contact
-            </p>
-            <h2 className="text-3xl md:text-4xl font-extrabold mb-4">
-              Let&apos;s Build Something
-            </h2>
-            <p className="text-slate-400 text-sm md:text-base max-w-md mx-auto mb-10">
-              Punya project, ide, atau ingin kolaborasi? Jangan ragu untuk reach
-              out — selalu senang diskusi hal baru.
-            </p>
-
-            <a
-              href="mailto:rifkialmunawar34@gmail.com"
-              className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-3.5 rounded-xl font-semibold text-sm transition-colors mb-10"
+          <a
+            href="mailto:rifkialmunawar34@gmail.com"
+            className="inline-flex items-center gap-2 bg-lime hover:bg-paper text-ink px-8 py-3.5 font-mono font-bold text-sm transition-colors mb-10"
+          >
+            <svg
+              className="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
             >
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                />
-              </svg>
-              rifkialmunawar34@gmail.com
-            </a>
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              />
+            </svg>
+            rifkialmunawar34@gmail.com
+          </a>
 
-            <div className="flex justify-center gap-4">
-              {socials.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-slate-400 hover:text-white border border-[#1e293b] hover:border-indigo-500/40 px-5 py-2.5 rounded-xl text-sm transition-all"
-                >
-                  {s.icon}
-                  {s.label}
-                </a>
-              ))}
-            </div>
+          <div className="flex justify-center gap-4">
+            {socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-muted hover:text-lime border border-line hover:border-lime px-5 py-2.5 text-sm font-mono transition-colors"
+              >
+                {s.icon}
+                {s.label}
+              </a>
+            ))}
           </div>
         </div>
 
-        {/* Footer */}
-        <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600 font-mono">
-          <span>
-            <span className="text-indigo-400">ar</span>dev · M Rifki Almunawar
+        {/* Status bar footer */}
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-muted font-mono border-t border-line pt-4">
+          <span className="flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 bg-lime inline-block" />
+            main · <span className="text-lime">ar</span>dev · M Rifki Almunawar
           </span>
-          <span>Built with Next.js + Tailwind CSS</span>
+          <span>UTF-8 · Next.js + Tailwind CSS</span>
           <a
             href="https://github.com/almunawar12"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-slate-400 transition-colors"
+            className="hover:text-lime transition-colors"
           >
             github.com/almunawar12
           </a>

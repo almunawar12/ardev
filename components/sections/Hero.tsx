@@ -3,6 +3,13 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
+const roles = [
+  "Full Stack Developer",
+  "Next.js Enthusiast",
+  "Laravel Developer",
+  "Tech Enthusiast",
+];
+
 const techStack = [
   "TypeScript",
   "Next.js",
@@ -13,14 +20,7 @@ const techStack = [
   "NestJS",
 ];
 
-const roles = [
-  "Full Stack Developer",
-  "Next.js Enthusiast",
-  "Laravel Developer",
-  "Tech Enthusiast",
-];
-
-function TypingText() {
+function RoleTyper() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayed, setDisplayed] = useState("");
   const [deleting, setDeleting] = useState(false);
@@ -30,11 +30,11 @@ function TypingText() {
     let timeout: ReturnType<typeof setTimeout>;
 
     if (!deleting && displayed.length < current.length) {
-      timeout = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), 60);
+      timeout = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), 55);
     } else if (!deleting && displayed.length === current.length) {
-      timeout = setTimeout(() => setDeleting(true), 1800);
+      timeout = setTimeout(() => setDeleting(true), 1600);
     } else if (deleting && displayed.length > 0) {
-      timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 35);
+      timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 30);
     } else if (deleting && displayed.length === 0) {
       setDeleting(false);
       setRoleIndex((i) => (i + 1) % roles.length);
@@ -44,132 +44,141 @@ function TypingText() {
   }, [displayed, deleting, roleIndex]);
 
   return (
-    <span className="font-mono text-sm text-slate-500 inline-flex items-center gap-1">
-      // <span className="text-indigo-400">{displayed}</span>
-      <span className="inline-block w-0.5 h-4 bg-indigo-400 animate-pulse" />
+    <span className="text-paper">
+      {displayed}
+      <span className="inline-block w-2 h-4 bg-lime ml-0.5 align-middle cursor-blink" />
     </span>
   );
 }
 
+const bootLines = [
+  { delay: 0, id: "whoami" },
+  { delay: 900, id: "role" },
+  { delay: 1300, id: "ls" },
+];
+
+function scrollTo(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+}
+
 export default function Hero() {
-  const [mounted, setMounted] = useState(false);
+  const [visible, setVisible] = useState<string[]>([]);
 
   useEffect(() => {
-    setMounted(true);
+    const timers = bootLines.map((line) =>
+      setTimeout(() => setVisible((v) => [...v, line.id]), line.delay)
+    );
+    return () => timers.forEach(clearTimeout);
   }, []);
 
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center pt-20 pb-16 px-6 overflow-hidden"
+      className="relative min-h-screen flex items-center pt-24 pb-16 px-6"
     >
-      {/* Ambient glow */}
-      <div className="absolute top-1/4 right-0 w-[500px] h-[500px] rounded-full bg-indigo-600/10 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full bg-violet-600/8 blur-[100px] pointer-events-none" />
-
-      {/* Grid lines subtle */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-[0.03]"
+        className="absolute inset-0 pointer-events-none opacity-[0.04]"
         style={{
           backgroundImage:
-            "linear-gradient(#6366f1 1px, transparent 1px), linear-gradient(90deg, #6366f1 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
+            "linear-gradient(#d7ff3f 1px, transparent 1px), linear-gradient(90deg, #d7ff3f 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
         }}
       />
 
-      <div className="max-w-6xl mx-auto w-full">
-        <div className="flex flex-col-reverse md:flex-row items-center gap-12 md:gap-16">
-          {/* Text content */}
-          <div className="flex-1 text-center md:text-left">
-            {/* Available badge */}
-            <div
-              className={`inline-flex items-center gap-2 mb-6 transition-all duration-700 ${
-                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-              }`}
-            >
-              <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-              <span className="text-green-400 text-xs font-mono">
-                Available for work
-              </span>
+      <div className="max-w-6xl mx-auto w-full relative">
+        <div className="grid md:grid-cols-[1.2fr_0.8fr] gap-10 items-start">
+          {/* Terminal window */}
+          <div className="border border-line bg-panel">
+            <div className="flex items-center gap-2 border-b border-line px-4 py-2.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-line" />
+              <span className="w-2.5 h-2.5 rounded-full bg-line" />
+              <span className="w-2.5 h-2.5 rounded-full bg-lime" />
+              <span className="ml-3 text-xs text-muted font-mono">rifki@dev:~</span>
             </div>
 
-            {/* Typing role */}
-            <div
-              className={`mb-3 transition-all duration-700 delay-100 ${
-                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-              }`}
-            >
-              <TypingText />
-            </div>
+            <div className="p-6 sm:p-8 font-mono text-sm leading-relaxed min-h-[280px]">
+              {visible.includes("whoami") && (
+                <div className="mb-4 animate-in anim-fade-up">
+                  <p className="text-muted">
+                    <span className="text-lime">$</span> whoami
+                  </p>
+                  <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight mt-2 text-paper">
+                    M Rifki Almunawar
+                  </h1>
+                </div>
+              )}
 
-            <h1
-              className={`text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6 transition-all duration-700 delay-200 ${
-                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-              }`}
-            >
-              M Rifki
-              <br />
-              <span className="text-shimmer">Almunawar</span>
-            </h1>
+              {visible.includes("role") && (
+                <div className="mb-4 animate-in anim-fade-up">
+                  <p className="text-muted">
+                    <span className="text-lime">$</span> cat role.txt
+                  </p>
+                  <p className="mt-2 text-base">
+                    <RoleTyper />
+                  </p>
+                </div>
+              )}
 
-            <p
-              className={`text-slate-400 text-base leading-relaxed max-w-lg mx-auto md:mx-0 mb-8 transition-all duration-700 delay-300 ${
-                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-              }`}
-            >
-              Full Stack Developer dari Garut · Mahasiswa Institut Teknologi
-              Garut · Passionate membangun web app nyata dengan Next.js &amp;
-              Laravel.
-            </p>
+              {visible.includes("ls") && (
+                <div className="animate-in anim-fade-up">
+                  <p className="text-muted">
+                    <span className="text-lime">$</span> ls sections/
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1">
+                    {["about", "projects", "contact"].map((s) => (
+                      <button
+                        key={s}
+                        onClick={() => scrollTo(s)}
+                        className="text-lime hover:underline underline-offset-4 text-left"
+                      >
+                        {s}/
+                      </button>
+                    ))}
+                  </div>
 
-            <div
-              className={`flex flex-wrap gap-3 justify-center md:justify-start transition-all duration-700 delay-400 ${
-                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-              }`}
-            >
-              <a
-                href="#projects"
-                className="bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-3 rounded-lg font-semibold text-sm transition-all hover:shadow-lg hover:shadow-indigo-500/25 hover:-translate-y-0.5 active:translate-y-0"
-              >
-                Lihat Project →
-              </a>
-              <a
-                href="#contact"
-                className="border border-[#1e293b] hover:border-indigo-500/50 text-slate-400 hover:text-white px-6 py-3 rounded-lg text-sm transition-all hover:-translate-y-0.5 active:translate-y-0"
-              >
-                Hubungi Saya
-              </a>
-            </div>
+                  <p className="text-muted mt-6">
+                    <span className="text-lime">$</span> cat bio.md
+                  </p>
+                  <p className="mt-2 text-slate-300 font-sans text-[13px] leading-relaxed max-w-md">
+                    Full Stack Developer dari Garut · Mahasiswa Institut Teknologi
+                    Garut · Passionate membangun web app nyata dengan Next.js &amp;
+                    Laravel.
+                  </p>
 
-            {/* Tech pills with stagger */}
-            <div
-              className={`flex flex-wrap gap-2 mt-10 justify-center md:justify-start transition-all duration-700 delay-500 ${
-                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-              }`}
-            >
-              {techStack.map((tech, i) => (
-                <span
-                  key={tech}
-                  className="bg-[#0f172a] border border-[#1e293b] text-slate-400 px-3 py-1 rounded-full text-xs font-mono hover:border-indigo-500/50 hover:text-indigo-400 hover:bg-indigo-950/30 transition-all cursor-default"
-                  style={{
-                    transitionDelay: mounted ? `${500 + i * 60}ms` : "0ms",
-                  }}
-                >
-                  {tech}
-                </span>
-              ))}
+                  <div className="flex flex-wrap gap-3 mt-6">
+                    <a
+                      href="#projects"
+                      className="bg-lime text-ink px-5 py-2.5 font-mono text-xs font-bold hover:bg-paper transition-colors"
+                    >
+                      view projects →
+                    </a>
+                    <a
+                      href="#contact"
+                      className="border border-line text-slate-300 hover:border-lime hover:text-lime px-5 py-2.5 font-mono text-xs transition-colors"
+                    >
+                      contact me
+                    </a>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2 mt-6">
+                    {techStack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="border border-line text-muted px-2.5 py-1 text-[11px] font-mono hover:border-lime hover:text-lime transition-colors cursor-default"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
           {/* Avatar */}
-          <div
-            className={`flex-shrink-0 transition-all duration-700 delay-200 ${
-              mounted ? "opacity-100 scale-100" : "opacity-0 scale-90"
-            }`}
-          >
-            <div className="relative anim-float">
-              <div className="absolute inset-0 rounded-full bg-indigo-600/20 blur-xl scale-110 anim-glow-pulse" />
-              <div className="relative w-40 h-40 sm:w-52 sm:h-52 rounded-full border-2 border-indigo-500/50 overflow-hidden">
+          <div className="hidden md:block">
+            <div className="relative border border-line bg-panel p-3">
+              <div className="relative w-full aspect-square border border-line overflow-hidden grayscale hover:grayscale-0 transition-all duration-500">
                 <Image
                   src="https://avatars.githubusercontent.com/u/106460439?v=4"
                   alt="M Rifki Almunawar"
@@ -178,34 +187,12 @@ export default function Hero() {
                   priority
                 />
               </div>
-              {/* Floating badge */}
-              <div className="absolute -bottom-2 -right-2 bg-indigo-600 text-white text-xs font-mono px-3 py-1 rounded-full border-2 border-[#0a0a0a] hover:bg-indigo-500 transition-colors cursor-default">
-                64+ repos
+              <div className="flex items-center justify-between mt-3 font-mono text-[11px] text-muted px-1">
+                <span>status: open to work</span>
+                <span className="text-lime">64+ repos</span>
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Scroll indicator */}
-        <div
-          className={`absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-slate-600 transition-all duration-1000 delay-700 ${
-            mounted ? "opacity-100" : "opacity-0"
-          }`}
-        >
-          <span className="text-xs font-mono">scroll</span>
-          <svg
-            className="w-4 h-4 animate-bounce"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M19 9l-7 7-7-7"
-            />
-          </svg>
         </div>
       </div>
     </section>

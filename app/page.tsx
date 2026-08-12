@@ -11,9 +11,9 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <div className="h-px bg-gradient-to-r from-transparent via-[#1e293b] to-transparent" />
+        <div className="h-px bg-gradient-to-r from-transparent via-line to-transparent" />
         <About />
-        <div className="h-px bg-gradient-to-r from-transparent via-[#1e293b] to-transparent" />
+        <div className="h-px bg-gradient-to-r from-transparent via-line to-transparent" />
         <FeaturedProjects />
         <MoreProjects />
         <Contact />

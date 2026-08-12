@@ -20,16 +20,14 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#1e293b]"
-          : "bg-transparent"
+      className={`fixed top-0 left-0 right-0 z-50 font-mono transition-all duration-300 ${
+        scrolled ? "bg-ink/95 backdrop-blur-sm border-b border-line" : "bg-transparent"
       }`}
     >
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="#" className="font-mono font-bold text-sm">
-          <span className="text-indigo-400">ar</span>
-          <span className="text-white">dev</span>
+        <a href="#" className="font-bold text-sm">
+          <span className="text-lime">ar</span>
+          <span className="text-paper">dev</span>
         </a>
 
         {/* Desktop nav */}
@@ -38,14 +36,24 @@ export default function Navbar() {
             <a
               key={l.href}
               href={l.href}
-              className="text-sm text-slate-400 hover:text-white transition-colors"
+              className="text-sm text-muted hover:text-paper transition-colors"
             >
               {l.label}
             </a>
           ))}
+          <button
+            onClick={() =>
+              window.dispatchEvent(
+                new KeyboardEvent("keydown", { key: "k", metaKey: true })
+              )
+            }
+            className="hidden lg:flex items-center gap-1.5 text-[11px] text-muted border border-line px-2 py-1 hover:border-lime hover:text-lime transition-colors"
+          >
+            <span>⌘K</span>
+          </button>
           <a
             href="#contact"
-            className="text-sm bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg transition-colors"
+            className="text-sm bg-lime text-ink font-bold px-4 py-2 hover:bg-paper transition-colors"
           >
             Hire Me
           </a>
@@ -53,7 +61,7 @@ export default function Navbar() {
 
         {/* Mobile hamburger */}
         <button
-          className="md:hidden text-slate-400 hover:text-white"
+          className="md:hidden text-muted hover:text-paper"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
         >
@@ -84,12 +92,12 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden bg-[#0f172a] border-b border-[#1e293b] px-6 py-4 flex flex-col gap-4">
+        <div className="md:hidden bg-panel border-b border-line px-6 py-4 flex flex-col gap-4">
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="text-sm text-slate-400 hover:text-white transition-colors"
+              className="text-sm text-muted hover:text-paper transition-colors"
               onClick={() => setMenuOpen(false)}
             >
               {l.label}
@@ -97,7 +105,7 @@ export default function Navbar() {
           ))}
           <a
             href="#contact"
-            className="text-sm bg-indigo-600 text-white px-4 py-2 rounded-lg text-center"
+            className="text-sm bg-lime text-ink font-bold px-4 py-2 text-center"
             onClick={() => setMenuOpen(false)}
           >
             Hire Me

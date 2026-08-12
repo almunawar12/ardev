@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import CommandPalette from "@/components/CommandPalette";
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "ardev — M Rifki Almunawar",
@@ -26,8 +34,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" className="scroll-smooth">
-      <body className="bg-[#0a0a0a] text-white antialiased">{children}</body>
+    <html lang="id" className={`scroll-smooth ${inter.variable}`}>
+      <body className="bg-ink text-paper antialiased">
+        {children}
+        <CommandPalette />
+      </body>
     </html>
   );
 }
