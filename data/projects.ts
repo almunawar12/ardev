@@ -39,12 +39,12 @@ export const projects: Project[] = [
   {
     slug: "picapik",
     name: "Picapik",
-    description: "Studio generate image AI untuk kebutuhan konten UMKM.",
+    description: "Studio foto produk AI untuk UMKM — dari foto HP jadi konten jualan.",
     longDescription:
-      "Studio berbasis AI yang membantu UMKM membuat konten visual produk secara instan lewat image generation, mempercepat kebutuhan promosi tanpa perlu fotografer/desainer.",
+      "Studio foto produk berbasis AI untuk UMKM Indonesia. Upload foto dari HP, lalu Picapik mengatur background, pencahayaan, dan komposisi jadi foto katalog, poster promo, grid poster, carousel feed, hingga buku menu. Dilengkapi kontrol style & mood brand, Enhance Prompt AI, regenerate dengan instruksi tambahan, slider before/after, serta paket Free, Pro, dan Enterprise.",
     techStack: ["Next.js", "TypeScript", "AI API"],
     language: "TypeScript",
-    liveUrl: "https://picapik.timeapik.web.id/",
+    liveUrl: "https://picapik.com",
     featured: true,
     featuredOrder: 3,
   },
